@@ -67,7 +67,8 @@ class MarkdownField extends acf_field
     */
     function render_field( $field ) 
     {
-        echo '<textarea rows="8" class="fresh-acf-markdown-input" name="' . esc_attr($field['name']) . '">'. esc_textarea($field['value']).'</textarea>';
+        // Browsers discard the first newline after the opening textarea tag.
+        echo '<textarea rows="8" class="fresh-acf-markdown-input" name="' . esc_attr($field['name']) . '">' . "\n" . esc_textarea($field['value']).'</textarea>';
     }
         
     /*
